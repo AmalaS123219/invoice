@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VETRI Invoice with Dynamic Products</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background: #f8f9fa;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 20px;
+    }
+    .invoice-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ff4e50, #f9d423);
+      color: #333;
+      box-shadow: 0 0 20px rgba(0,0,0,0.15);
+    }
+    .invoice-container h2, .invoice-container h4 {
+      color: #fff;
+    }
+    .table thead th {
+      background-color: rgba(0,0,0,0.6);
+      color: #fff;
+    }
+    .table tfoot tr {
+      background-color: rgba(255 255 255 / 0.7);
+      font-weight: 600;
+    }
+    .table-danger {
+      background-color: rgba(255, 69, 58, 0.5) !important;
+    }
+    input[type=number] {
+      max-width: 100px;
+      margin: 0 auto;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+    #add-product-btn {
+      margin-top: 15px;
+    }
+    /* Scroll horizontal on small devices */
+    .table-responsive {
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="invoice-container">
+    <!-- Header -->
+    <div class="row mb-4">
+      <div class="col-md-6">
+        <h2>VETRIINVOICE</h2>
+        <p><strong>Invoice To:</strong><br />
+          Mr.Vetri<br />
+          Vetri Technology Solutions.<br />
+          <a href="mailto:micheal@email.com" style="color:#fff;">micheal@email.com</a><br />
+          +1 659 456 9854
+        </p>
+      </div>
+      <div class="col-md-6 text-end">
+        <h4>INVOICE</h4>
+        <p>#607014056847<br /><strong>Invoice Date:</strong> November 10, 2025</p>
+      </div>
+    </div>
+
+    <hr style="border-color: rgba(255,255,255,0.3);" />
+
+    <!-- Invoice Table -->
+    <div class="table-responsive">
+      <table class="table table-bordered text-center align-middle" id="invoice-table">
+        <thead>
+          <tr>
+            <th>Item Description</th>
+            <th>Unit Price ($)</th>
+            <th>Qnt</th>
+            <th>Total ($)</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="invoice-body">
+          <tr data-id="1">
+            <td><input type="text" class="form-control" value="Web Design" /></td>
+            <td><input type="number" class="form-control price" value="653" min="0" step="0.01" /></td>
+            <td><input type="number" class="form-control qty" value="3" min="0" step="1" /></td>
+            <td><span class="total">$0.00</span></td>
+            <td><button class="btn btn-sm btn-danger remove-btn">Remove</button></td>
+          </tr>
+          <tr data-id="2">
+            <td><input type="text" class="form-control" value="Typography / Idea" /></td>
+            <td><input type="number" class="form-control price" value="125" min="0" step="0.01" /></td>
+            <td><input type="number" class="form-control qty" value="4" min="0" step="1" /></td>
+            <td><span class="total">$0.00</span></td>
+            <td><button class="btn btn-sm btn-danger remove-btn">Remove</button></td>
+          </tr>
+          <tr data-id="3">
+            <td><input type="text" class="form-control" value="UI/UX Development" /></td>
+            <td><input type="number" class="form-control price" value="325" min="0" step="0.01" /></td>
+            <td><input type="number" class="form-control qty" value="2" min="0" step="1" /></td>
+            <td><span class="total">$0.00</span></td>
+            <td><button class="btn btn-sm btn-danger remove-btn">Remove</button></td>
+          </tr>
+          <tr data-id="4">
+            <td><input type="text" class="form-control" value="SEO Search Engine" /></td>
+            <td><input type="number" class="form-control price" value="140" min="0" step="0.01" /></td>
+            <td><input type="number" class="form-control qty" value="8" min="0" step="1" /></td>
+            <td><span class="total">$0.00</span></td>
+            <td><button class="btn btn-sm btn-danger remove-btn">Remove</button></td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3" class="text-end fw-bold">Subtotal</td>
+            <td><span id="subtotal">$0.00</span></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td colspan="3" class="text-end fw-bold">Tax (15%)</td>
+            <td><span id="tax">$0.00</span></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td colspan="3" class="text-end fw-bold">Discount ($25)</td>
+            <td><span id="discount">$25.00</span></td>
+            <td></td>
+          </tr>
+          <tr class="table-danger">
+            <td colspan="3" class="text-end fw-bold">Total Due</td>
+            <td><span id="grandtotal">$0.00</span></td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <button id="add-product-btn" class="btn btn-light">+ Add Product</button>
+
+    <!-- Footer -->
+    <div class="mt-4" style="color: #fff;">
+      <p><strong>Terms & Conditions:</strong> Payment is due within 15 days. Please make checks payable to: VETRI INVOICE inc.</p>
+      <p class="text-end"><strong>Mr.Vetri</strong><br />Managing Director</p>
+    </div>
+  </div>
+
+  <script>
+    // Calculate totals for all rows
+    function calculateInvoice() {
+      let subtotal = 0;
+      const rows = document.querySelectorAll("#invoice-body tr");
+
+      rows.forEach(row => {
+        const priceInput = row.querySelector(".price");
+        const qtyInput = row.querySelector(".qty");
+        const totalSpan = row.querySelector(".total");
+
+        const price = parseFloat(priceInput.value) || 0;
+        const qty = parseFloat(qtyInput.value) || 0;
+        const total = price * qty;
+
+        totalSpan.textContent = `$${total.toFixed(2)}`;
+        subtotal += total;
+      });
+
+      const taxRate = 0.15;
+      const discount = 25;
+      const taxAmount = subtotal * taxRate;
+      const grandTotal = subtotal + taxAmount - discount;
+
+      document.getElementById("subtotal").textContent = `$${subtotal.toFixed(2)}`;
+      document.getElementById("tax").textContent = `$${taxAmount.toFixed(2)}`;
+      document.getElementById("grandtotal").textContent = `$${grandTotal.toFixed(2)}`;
+    }
+
+    // Add event listeners to inputs dynamically
+    function attachInputListeners(row) {
+      const priceInput = row.querySelector(".price");
+      const qtyInput = row.querySelector(".qty");
+      priceInput.addEventListener("input", calculateInvoice);
+      qtyInput.addEventListener("input", calculateInvoice);
+    }
+
+    // Attach remove button listener
+    function attachRemoveListener(row) {
+      const removeBtn = row.querySelector(".remove-btn");
+      removeBtn.addEventListener("click", () => {
+        row.remove();
+        calculateInvoice();
+      });
+    }
+
+    // Initialize existing rows
+    document.querySelectorAll("#invoice-body tr").forEach(row => {
+      attachInputListeners(row);
+      attachRemoveListener(row);
+    });
+
+    // Add product button logic
+    const addBtn = document.getElementById("add-product-btn");
+    addBtn.addEventListener("click", () => {
+      const tbody = document.getElementById("invoice-body");
+      const newRow = document.createElement("tr");
+      const newId = tbody.children.length + 1;
+
+      newRow.setAttribute("data-id", newId);
+      newRow.innerHTML = `
+        <td><input type="text" class="form-control" value="New Product" /></td>
+        <td><input type="number" class="form-control price" value="0" min="0" step="0.01" /></td>
+        <td><input type="number" class="form-control qty" value="1" min="0" step="1" /></td>
+        <td><span class="total">$0.00</span></td>
+        <td><button class="btn btn-sm btn-danger remove-btn">Remove</button></td>
+      `;
+      tbody.appendChild(newRow);
+      attachInputListeners(newRow);
+      attachRemoveListener(newRow);
+      calculateInvoice();
+    });
+
+    // Initial calculation on page load
+    calculateInvoice();
+  </script>
+</body>
+</html>
